@@ -8,11 +8,14 @@ services:
     ports:
       - "80:80"
     volumes:
+      - ./data/backup:/var/www/backup
       - ./data/config:/var/www/config
       - ./data/log:/var/log/ampache
       - ./data/media:/media
       - ./data/mysql:/var/lib/mysql
     environment:
+      UID: ${UID-}
+      GID: ${GID-}
       MYSQL_USER: ${MYSQL_USER-admin}
       MYSQL_PASS: ${MYSQL_PASS-**Random**}
       DB_NAME: ${DB_NAME-}
